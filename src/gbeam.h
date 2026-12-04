@@ -22,7 +22,7 @@ inline double random_double() {
 
 // Random double [min, max[
 inline double random_double(double min, double max) {
-    return min + (max-min) * random_double();
+    return min + (max - min) * random_double();
 }
 
 #include "color.h"

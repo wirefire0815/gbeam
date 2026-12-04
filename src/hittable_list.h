@@ -5,13 +5,15 @@
 #include <vector>
 
 class HittableList : public Hittable {
-    public:
-        std::vector<std::shared_ptr<Hittable>> objects;
+public:
+    std::vector<std::shared_ptr<Hittable>> objects;
 
-        HittableList() {}
-        HittableList(std::shared_ptr<Hittable> object) { add(object); }
+    HittableList() {}
+    HittableList(std::shared_ptr<Hittable> object) {
+        add(object);
+    }
 
-        void clear();
-        void add(std::shared_ptr<Hittable> object);
-        bool hit(const Ray& r, Interval ray_t, HitRecord& rec) const override;
+    void clear();
+    void add(std::shared_ptr<Hittable> object);
+    bool hit(const Ray& r, Interval ray_t, HitRecord& rec) const override;
 };

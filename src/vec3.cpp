@@ -6,13 +6,23 @@ Vec3::Vec3() : e{0, 0, 0} {}
 
 Vec3::Vec3(double e0, double e1, double e2) : e{e0, e1, e2} {}
 
-double Vec3::x() const { return e[0]; }
-double Vec3::y() const { return e[1]; }
-double Vec3::z() const { return e[2]; }
+double Vec3::x() const {
+    return e[0];
+}
+double Vec3::y() const {
+    return e[1];
+}
+double Vec3::z() const {
+    return e[2];
+}
 
-Vec3 Vec3::operator-() const { return Vec3(-e[0], -e[1], -e[2]); }
+Vec3 Vec3::operator-() const {
+    return Vec3(-e[0], -e[1], -e[2]);
+}
 
-double Vec3::operator[](int i) const { return e[i]; }
+double Vec3::operator[](int i) const {
+    return e[i];
+}
 
 Vec3& Vec3::operator+=(const Vec3& v) {
     e[0] += v.e[0];
@@ -56,7 +66,7 @@ bool Vec3::near_zero() const {
 
 Vec3 random_unit_vector() {
     while (true) {
-        auto p = Vec3::random(-1,1);
+        auto p = Vec3::random(-1, 1);
         auto lensq = p.length_squared();
         if (1e-160 < lensq && lensq <= 1) {
             return p / sqrt(lensq);
@@ -73,7 +83,7 @@ Vec3 random_on_hemisphere(const Vec3& normal) {
 }
 
 Vec3 reflect(const Vec3& v, const Vec3& n) {
-    return v - 2*dot(v,n)*n;
+    return v - 2 * dot(v, n) * n;
 }
 
 std::ostream& operator<<(std::ostream& out, const Vec3& v) {
@@ -112,8 +122,7 @@ Vec3 cross(const Vec3& u, const Vec3& v) {
     return Vec3(
         u.e[1] * v.e[2] - u.e[2] * v.e[1],
         u.e[2] * v.e[0] - u.e[0] * v.e[2],
-        u.e[0] * v.e[1] - u.e[1] * v.e[0]
-    );
+        u.e[0] * v.e[1] - u.e[1] * v.e[0]);
 }
 
 Vec3 unit_vector(const Vec3& v) {

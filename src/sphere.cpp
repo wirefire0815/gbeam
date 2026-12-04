@@ -5,8 +5,8 @@ bool Sphere::hit(const Ray& r, Interval ray_t, HitRecord& rec) const {
     Vec3 oc = center - r.origin();
     auto a = r.direction().length_squared();
     auto h = dot(r.direction(), oc);
-    auto c = oc.length_squared() - radius*radius;
-    auto discriminant = h*h - a*c;
+    auto c = oc.length_squared() - radius * radius;
+    auto discriminant = h * h - a * c;
 
     if (discriminant < 0) {
         return false;

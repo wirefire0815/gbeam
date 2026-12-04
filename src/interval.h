@@ -3,17 +3,17 @@
 #include "gbeam.h"
 
 class Interval {
-    public:
-        double min, max;
+public:
+    double min, max;
 
-        Interval() : min(+infinity), max(-infinity) {}
+    Interval() : min(+infinity), max(-infinity) {}
 
-        Interval(double min, double max) : min(min), max(max) {}
+    Interval(double min, double max) : min(min), max(max) {}
 
-        double size() const;
-        bool contains(double x) const;
-        bool surrounds(double x) const;
-        double clamp(double x) const;
+    double size() const;
+    bool contains(double x) const;
+    bool surrounds(double x) const;
+    double clamp(double x) const;
 
-        static const Interval empty, universe;
+    static const Interval empty, universe;
 };

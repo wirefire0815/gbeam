@@ -27,7 +27,6 @@ public:
 
     static Vec3 random();
     static Vec3 random(double min, double max);
-
 };
 
 // point3 and Point3 are aliases for vec3, useful for geometric clarity in code.

@@ -11,8 +11,8 @@ public:
 
     bool hit(const Ray& r, Interval ray_t, HitRecord& rec) const override;
 
-    private:
-        Point3 center;
-        double radius;
-        std::shared_ptr<Material> mat;
+private:
+    Point3 center;
+    double radius;
+    std::shared_ptr<Material> mat;
 };
