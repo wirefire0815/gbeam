@@ -35,9 +35,9 @@ int main() {
     Camera cam;
 
     cam.aspect_ratio = 16.0 / 9.0;
-    cam.image_width = 720;
+    cam.image_width = 960;
     cam.samples_per_pixel = 100;
-    cam.max_depth = 50;
+    cam.max_depth = 16;
     cam.initialize();
 
     SDL_Window* window;

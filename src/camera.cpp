@@ -34,11 +34,11 @@ void Camera::initialize() {
 
     pixel_samples_scale = 1.0/samples_per_pixel;
 
-    center = Point3(0, 0, 0);
+    center = Point3(0, 0, 1.0);
 
     // distance from viewport to camera center point
-    auto focal_length = 4.0;
-    auto viewport_height = 9.0;
+    auto focal_length = 2.0;
+    auto viewport_height = 2.0;
     auto viewport_width = viewport_height * (double(image_width)/image_height);
 
     auto viewport_u = Vec3(viewport_width, 0, 0);
