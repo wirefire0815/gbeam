@@ -14,7 +14,7 @@ find_package(SDL3 REQUIRED)
 add_executable(gbeam ${SOURCES} ${HEADERS})
 
 target_include_directories(gbeam PRIVATE src)
-target_include_directories(gbeam SYSTEM PRIVATE include)
+target_include_directories(gbeam SYSTEM PRIVATE external)
 target_link_libraries(gbeam PRIVATE SDL3::SDL3)
 target_compile_options(gbeam PRIVATE -Wall -Wextra)
 
