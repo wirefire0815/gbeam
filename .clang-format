@@ -1,0 +1,28 @@
+BasedOnStyle: LLVM
+Language: Cpp
+Standard: c++17
+
+# Einrueckung: 4 Spaces statt LLVM-Default (2)
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+AccessModifierOffset: -4
+
+# 0 = keine automatischen Zeilenumbrueche mitten in Einzeilern
+# (z.B. auf 120 setzen, falls lange Zeilen automatisch umgebrochen werden sollen)
+ColumnLimit: 0
+
+# Zeiger & Referenzen am Typ: int* ptr, const Vec3& v
+PointerAlignment: Left
+ReferenceAlignment: Pointer
+
+# Geschweifte Klammern am Zeilenende (K&R)
+BreakBeforeBraces: Attach
+
+# Keine Einzeiler-Funktionen/Ifs wild zusammenziehen oder zerreissen
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+
+# Includes nicht ungefragt umsortieren (wichtig z.B. bei SDL / Makro-Reihenfolge)
+SortIncludes: Never

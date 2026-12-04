@@ -2,18 +2,22 @@
 
 #include "hittable.h"
 #include "gbeam.h"
+#include <atomic>
+#include <cstdint>
+#include <vector>
 
 class Camera {
     public:
         double aspect_ratio   = 1.0;
         int image_width       = 100;
+        int image_height      = 0;
         int samples_per_pixel = 10;
         int max_depth         = 10;
 
-        void render(const Hittable& world);
+        void initialize();
+        void render(const Hittable& world, std::vector<uint8_t>& framebuffer, const std::atomic<bool>& cancel);
 
     private:
-        int image_height;
         // Color scale factor for a sum of pixel samples
         double pixel_samples_scale;
         // Camera center
@@ -25,7 +29,6 @@ class Camera {
         // Offset to pixel below
         Vec3 pixel_delta_v;
 
-        void initialize();
         Ray get_ray(int x, int y) const;
         Color ray_color(const Ray& r, int depth, const Hittable& world) const;
         Vec3 sample_square() const;

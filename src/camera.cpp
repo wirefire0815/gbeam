@@ -3,14 +3,17 @@
 #include "gbeam.h"
 #include "material.h"
 #include "vec3.h"
+#include <cassert>
 #include <iostream>
 
-void Camera::render(const Hittable& world) {
-    initialize();
-
-    std::cout << "P3\n" << image_width << ' ' << image_height << "\n255\n";
+void Camera::render(const Hittable& world, std::vector<uint8_t>& framebuffer, const std::atomic<bool>& cancel) {
+    assert(framebuffer.size() == static_cast<size_t>(image_width) * image_height * 4);
 
     for (int y = 0; y < image_height; ++y) {
+        if (cancel.load(std::memory_order_relaxed)) {
+            std::clog << "\rCancelled.              \n";
+            return;
+        }
         std::clog << "\rScanlines remaining : " << (image_height - y) << ' ' << std::flush;
         for (int x = 0; x < image_width; ++x) {
             Color pixel_color(0,0,0);
@@ -18,7 +21,8 @@ void Camera::render(const Hittable& world) {
                 Ray r = get_ray(x, y);
                 pixel_color += ray_color(r, max_depth, world);
             }
-            write_color(std::cout, pixel_samples_scale * pixel_color);
+            size_t idx = (static_cast<size_t>(y) * image_width + x) * 4;
+            write_color(&framebuffer[idx], pixel_samples_scale * pixel_color);
         }
     }
     std::clog << "\rDone.                   \n";
@@ -33,8 +37,8 @@ void Camera::initialize() {
     center = Point3(0, 0, 0);
 
     // distance from viewport to camera center point
-    auto focal_length = 1.0;
-    auto viewport_height = 2.0;
+    auto focal_length = 4.0;
+    auto viewport_height = 9.0;
     auto viewport_width = viewport_height * (double(image_width)/image_height);
 
     auto viewport_u = Vec3(viewport_width, 0, 0);
