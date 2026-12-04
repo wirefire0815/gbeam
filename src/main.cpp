@@ -1,5 +1,7 @@
-#include "SDL3/SDL.h"
-#include "SDL3/SDL_main.h"
+#define STB_IMAGE_WRITE_IMPLEMENTATION
+
+#include <SDL3/SDL_timer.h>
+#include <stb_image_write.h>
 #include "camera.h"
 #include "gbeam.h"
 #include "hittable_list.h"
@@ -55,6 +57,9 @@ int main() {
 
     std::thread render_thread([&]() {
         cam.render(world, framebuffer, cancel);
+        if (!cancel.load(std::memory_order_relaxed)) {
+            stbi_write_png("output.png", cam.image_width, cam.image_height, 4, framebuffer.data(), cam.image_width * 4);
+        }
         render_done.store(true, std::memory_order_release);
     });
 
