@@ -3,10 +3,11 @@
 #include "core/common.h"
 #include "material/material.h"
 #include "core/vec3.h"
+#include "scene/scene.h"
 #include <cassert>
 #include <iostream>
 
-void Camera::render(const Hittable& world, std::vector<uint8_t>& framebuffer, const std::atomic<bool>& cancel) {
+void Camera::render(const Scene& scene, std::vector<uint8_t>& framebuffer, const std::atomic<bool>& cancel) {
     assert(framebuffer.size() == static_cast<size_t>(image_width) * image_height * 4);
 
     for (int y = 0; y < image_height; ++y) {
@@ -16,10 +17,10 @@ void Camera::render(const Hittable& world, std::vector<uint8_t>& framebuffer, co
         }
         std::clog << "\rScanlines remaining : " << (image_height - y) << ' ' << std::flush;
         for (int x = 0; x < image_width; ++x) {
-            Color pixel_color(0,0,0);
+            Color pixel_color(0, 0, 0);
             for (int sample = 0; sample < samples_per_pixel; ++sample) {
                 Ray r = get_ray(x, y);
-                pixel_color += ray_color(r, max_depth, world);
+                pixel_color += ray_color(r, max_depth, scene);
             }
             size_t idx = (static_cast<size_t>(y) * image_width + x) * 4;
             write_color(&framebuffer[idx], pixel_samples_scale * pixel_color);
@@ -50,16 +51,16 @@ void Camera::initialize() {
     auto viewport_upper_left = center - Vec3(0.0f, 0.0f, focal_length) - viewport_u / 2.0f - viewport_v / 2.0f;
     pixel00_loc = viewport_upper_left + 0.5f * (pixel_delta_u + pixel_delta_v);
 }
-Color Camera::ray_color(const Ray& r, int depth, const Hittable& world) const {
+Color Camera::ray_color(const Ray& r, int depth, const Scene& scene) const {
     if (depth <= 0)
         return Color(0.0f, 0.0f, 0.0f);
 
     HitRecord rec;
-    if (world.hit(r, Interval(0.001f, infinity), rec)) {
+    if (scene.hit(r, Interval(0.001f, infinity), rec)) {
         Ray scattered;
         Color attenuation;
-        if (rec.mat->scatter(r, rec, attenuation, scattered))
-            return attenuation * ray_color(scattered, depth - 1, world);
+        if (scene.materials[rec.mat_id]->scatter(r, rec, attenuation, scattered))
+            return attenuation * ray_color(scattered, depth - 1, scene);
         return Color(0.0f, 0.0f, 0.0f);
     }
 

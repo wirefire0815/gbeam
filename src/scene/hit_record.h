@@ -3,9 +3,7 @@
 #include "core/interval.h"
 #include "core/ray.h"
 #include "core/vec3.h"
-#include <memory>
-
-class Material;
+#include <cstdint>
 
 class HitRecord {
 public:
@@ -13,14 +11,7 @@ public:
     Vec3 normal;
     float t;
     bool front_face;
-    std::shared_ptr<Material> mat;
+    uint32_t mat_id;
 
     void set_face_normal(const Ray& r, const Vec3& outward_normal);
-};
-
-class Hittable {
-public:
-    virtual ~Hittable() = default;
-
-    virtual bool hit(const Ray& r, Interval ray_t, HitRecord& rec) const = 0;
 };

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "core/color.h"
-#include "scene/hittable.h"
+#include "scene/hit_record.h"
 #include "core/ray.h"
 #include "core/vec3.h"
 class Material {

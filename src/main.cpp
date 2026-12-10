@@ -2,33 +2,31 @@
 #include <stb_image_write.h>
 #include "render/camera.h"
 #include "core/common.h"
-#include "scene/hittable_list.h"
 #include "material/material.h"
-#include "scene/sphere.h"
+#include "scene/scene.h"
 #include <SDL3/SDL_events.h>
 #include <SDL3/SDL_init.h>
 #include <SDL3/SDL_pixels.h>
 #include <SDL3/SDL_render.h>
 #include <SDL3/SDL_video.h>
 #include <atomic>
+#include <chrono>
 #include <cstdint>
+#include <iostream>
 #include <thread>
 #include <vector>
 
 int main() {
 
-    HittableList world;
+    Scene scene;
 
-    auto material_ground = make_shared<Lambertian>(Color(0.8f, 0.8f, 0.0f));
-    auto material_center = make_shared<Lambertian>(Color(0.1f, 0.2f, 0.5f));
+    uint32_t material_ground = scene.add_material(make_shared<Lambertian>(Color(0.8f, 0.8f, 0.0f)));
+    uint32_t material_center = scene.add_material(make_shared<Lambertian>(Color(0.1f, 0.2f, 0.5f)));
+    uint32_t material_right = scene.add_material(make_shared<Metal>(Color(0.8f, 0.8f, 0.8f)));
 
-    auto material_left = make_shared<Metal>(Color(0.8f, 0.8f, 0.8f));
-    auto material_right = make_shared<Metal>(Color(0.8f, 0.6f, 0.2f));
-
-    world.add(make_shared<Sphere>(Point3(0.0f, -100.5f, -1.0f), 100.0f, material_ground));
-    world.add(make_shared<Sphere>(Point3(0.0f, 0.0f, -1.2f), 0.5f, material_center));
-    world.add(make_shared<Sphere>(Point3(-1.0f, 0.0f, -1.0f), 0.5f, material_left));
-    world.add(make_shared<Sphere>(Point3(1.0f, 0.0f, -1.0f), 0.5f, material_right));
+    scene.add_quad(Point3(-5.0f, -0.5f, -6.0f), Vec3(10.0f, 0.0f, 0.0f), Vec3(0.0f, 0.0f, 10.0f), material_ground);
+    scene.add_triangle(Point3(-0.6f, -0.5f, -1.2f), Point3(0.6f, -0.5f, -1.2f), Point3(0.0f, 0.6f, -1.2f), material_center);
+    scene.add_triangle(Point3(0.7f, -0.5f, -1.0f), Point3(1.5f, -0.5f, -1.6f), Point3(1.0f, 0.5f, -1.3f), material_right);
 
     Camera cam;
 
@@ -54,7 +52,12 @@ int main() {
     bool final_upload_done = false;
 
     std::thread render_thread([&]() {
-        cam.render(world, framebuffer, cancel);
+        auto start = std::chrono::steady_clock::now();
+        cam.render(scene, framebuffer, cancel);
+        auto end = std::chrono::steady_clock::now();
+        auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
+        std::clog << "Render time: " << ms << " ms (" << scene.triangles.size() << " triangles)\n";
+
         if (!cancel.load(std::memory_order_relaxed)) {
             stbi_write_png("output.png", cam.image_width, cam.image_height, 4, framebuffer.data(), cam.image_width * 4);
         }
