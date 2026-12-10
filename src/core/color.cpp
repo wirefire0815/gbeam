@@ -1,6 +1,6 @@
 
-#include "color.h"
-#include "interval.h"
+#include "core/color.h"
+#include "core/interval.h"
 
 void write_color(uint8_t* dst, const Color& pixel_color) {
     auto r = linear_to_gamma(pixel_color.x());

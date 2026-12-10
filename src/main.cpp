@@ -1,10 +1,10 @@
 #include <SDL3/SDL_timer.h>
 #include <stb_image_write.h>
-#include "camera.h"
-#include "gbeam.h"
-#include "hittable_list.h"
-#include "material.h"
-#include "sphere.h"
+#include "render/camera.h"
+#include "core/common.h"
+#include "scene/hittable_list.h"
+#include "material/material.h"
+#include "scene/sphere.h"
 #include <SDL3/SDL_events.h>
 #include <SDL3/SDL_init.h>
 #include <SDL3/SDL_pixels.h>

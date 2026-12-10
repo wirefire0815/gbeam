@@ -1,5 +1,5 @@
-#include "vec3.h"
-#include "gbeam.h"
+#include "core/vec3.h"
+#include "core/common.h"
 #include <cmath>
 
 Vec3::Vec3() : e{0, 0, 0} {}

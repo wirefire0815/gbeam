@@ -1,4 +1,4 @@
-#include "sphere.h"
+#include "scene/sphere.h"
 #include <cmath>
 
 bool Sphere::hit(const Ray& r, Interval ray_t, HitRecord& rec) const {

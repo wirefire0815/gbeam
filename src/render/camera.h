@@ -1,7 +1,7 @@
 #pragma once
 
-#include "hittable.h"
-#include "gbeam.h"
+#include "scene/hittable.h"
+#include "core/common.h"
 #include <atomic>
 #include <cstdint>
 #include <vector>

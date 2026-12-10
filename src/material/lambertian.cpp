@@ -1,5 +1,5 @@
 
-#include "material.h"
+#include "material/material.h"
 
 bool Lambertian::scatter(const Ray&, const HitRecord& rec, Color& attenuation, Ray& scattered) const {
     auto scatter_direction = rec.normal + random_unit_vector();

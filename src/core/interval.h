@@ -1,6 +1,6 @@
 #pragma once
 
-#include "gbeam.h"
+#include "core/common.h"
 
 class Interval {
 public:

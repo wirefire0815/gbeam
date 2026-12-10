@@ -1,9 +1,9 @@
 #pragma once
 
-#include "color.h"
-#include "hittable.h"
-#include "ray.h"
-#include "vec3.h"
+#include "core/color.h"
+#include "scene/hittable.h"
+#include "core/ray.h"
+#include "core/vec3.h"
 class Material {
 public:
     virtual ~Material() = default;

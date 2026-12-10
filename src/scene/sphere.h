@@ -1,7 +1,7 @@
 #pragma once
 
-#include "hittable.h"
-#include "ray.h"
+#include "scene/hittable.h"
+#include "core/ray.h"
 #include <cmath>
 #include <memory>
 

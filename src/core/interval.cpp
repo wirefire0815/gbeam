@@ -1,5 +1,5 @@
-#include "interval.h"
-#include "gbeam.h"
+#include "core/interval.h"
+#include "core/common.h"
 
 const Interval Interval::empty = Interval(+infinity, -infinity);
 const Interval Interval::universe = Interval(-infinity, +infinity);

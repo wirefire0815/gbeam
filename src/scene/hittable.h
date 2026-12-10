@@ -1,8 +1,8 @@
 #pragma once
 
-#include "interval.h"
-#include "ray.h"
-#include "vec3.h"
+#include "core/interval.h"
+#include "core/ray.h"
+#include "core/vec3.h"
 #include <memory>
 
 class Material;

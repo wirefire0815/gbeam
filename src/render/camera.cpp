@@ -1,8 +1,8 @@
-#include "camera.h"
-#include "color.h"
-#include "gbeam.h"
-#include "material.h"
-#include "vec3.h"
+#include "render/camera.h"
+#include "core/color.h"
+#include "core/common.h"
+#include "material/material.h"
+#include "core/vec3.h"
 #include <cassert>
 #include <iostream>
 

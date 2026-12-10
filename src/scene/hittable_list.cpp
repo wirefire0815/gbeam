@@ -1,6 +1,6 @@
 
-#include "hittable_list.h"
-#include "interval.h"
+#include "scene/hittable_list.h"
+#include "core/interval.h"
 
 void HittableList::clear() {
     objects.clear();

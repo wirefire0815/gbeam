@@ -1,6 +1,6 @@
 #pragma once
 
-#include "hittable.h"
+#include "scene/hittable.h"
 #include <memory>
 #include <vector>
 
