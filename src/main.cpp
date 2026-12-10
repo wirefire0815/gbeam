@@ -1,8 +1,8 @@
 #include <SDL3/SDL_timer.h>
 #include <stb_image_write.h>
+#include "core/vec3.h"
 #include "render/camera.h"
-#include "core/common.h"
-#include "material/material.h"
+#include "scene/obj_loader.h"
 #include "scene/scene.h"
 #include <SDL3/SDL_events.h>
 #include <SDL3/SDL_init.h>
@@ -20,20 +20,15 @@ int main() {
 
     Scene scene;
 
-    uint32_t material_ground = scene.add_material(make_shared<Lambertian>(Color(0.8f, 0.8f, 0.0f)));
-    uint32_t material_center = scene.add_material(make_shared<Lambertian>(Color(0.1f, 0.2f, 0.5f)));
-    uint32_t material_right = scene.add_material(make_shared<Metal>(Color(0.8f, 0.8f, 0.8f)));
-
-    scene.add_quad(Point3(-5.0f, -0.5f, -6.0f), Vec3(10.0f, 0.0f, 0.0f), Vec3(0.0f, 0.0f, 10.0f), material_ground);
-    scene.add_triangle(Point3(-0.6f, -0.5f, -1.2f), Point3(0.6f, -0.5f, -1.2f), Point3(0.0f, 0.6f, -1.2f), material_center);
-    scene.add_triangle(Point3(0.7f, -0.5f, -1.0f), Point3(1.5f, -0.5f, -1.6f), Point3(1.0f, 0.5f, -1.3f), material_right);
+    uint32_t teapot_mat = scene.add_material(make_shared<Lambertian>(Color(0.8f, 0.3f, 0.2f)));
+    load_obj("assets/utah_teapot.obj", scene, teapot_mat, Vec3(0.0f, -0.2f, -1.5f), 0.25f);
 
     Camera cam;
 
     cam.aspect_ratio = 16.0f / 9.0f;
-    cam.image_width = 960;
-    cam.samples_per_pixel = 100;
-    cam.max_depth = 16;
+    cam.image_width = 320;
+    cam.samples_per_pixel = 2;
+    cam.max_depth = 4;
     cam.initialize();
 
     SDL_Window* window;
