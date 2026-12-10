@@ -1,5 +1,3 @@
-#define STB_IMAGE_WRITE_IMPLEMENTATION
-
 #include <SDL3/SDL_timer.h>
 #include <stb_image_write.h>
 #include "camera.h"
