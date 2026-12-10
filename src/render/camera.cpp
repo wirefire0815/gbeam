@@ -32,40 +32,40 @@ void Camera::initialize() {
     image_height = int(image_width / aspect_ratio);
     image_height = (image_height < 1) ? 1 : image_height;
 
-    pixel_samples_scale = 1.0/samples_per_pixel;
+    pixel_samples_scale = 1.0f / samples_per_pixel;
 
-    center = Point3(0, 0, 1.0);
+    center = Point3(0.0f, 0.0f, 1.0f);
 
     // distance from viewport to camera center point
-    auto focal_length = 2.0;
-    auto viewport_height = 2.0;
-    auto viewport_width = viewport_height * (double(image_width)/image_height);
+    auto focal_length = 2.0f;
+    auto viewport_height = 2.0f;
+    auto viewport_width = viewport_height * (float(image_width) / image_height);
 
-    auto viewport_u = Vec3(viewport_width, 0, 0);
-    auto viewport_v = Vec3(0, -viewport_height, 0);
+    auto viewport_u = Vec3(viewport_width, 0.0f, 0.0f);
+    auto viewport_v = Vec3(0.0f, -viewport_height, 0.0f);
 
-    pixel_delta_u = viewport_u / image_width;
-    pixel_delta_v = viewport_v / image_height;
+    pixel_delta_u = viewport_u / float(image_width);
+    pixel_delta_v = viewport_v / float(image_height);
 
-    auto viewport_upper_left = center - Vec3(0, 0, focal_length) - viewport_u/2 - viewport_v/2;
-    pixel00_loc = viewport_upper_left + 0.5 * (pixel_delta_u + pixel_delta_v);
+    auto viewport_upper_left = center - Vec3(0.0f, 0.0f, focal_length) - viewport_u / 2.0f - viewport_v / 2.0f;
+    pixel00_loc = viewport_upper_left + 0.5f * (pixel_delta_u + pixel_delta_v);
 }
 Color Camera::ray_color(const Ray& r, int depth, const Hittable& world) const {
     if (depth <= 0)
-        return Color(0,0,0);
+        return Color(0.0f, 0.0f, 0.0f);
 
     HitRecord rec;
-    if (world.hit(r, Interval(0.001, infinity), rec)) {
+    if (world.hit(r, Interval(0.001f, infinity), rec)) {
         Ray scattered;
         Color attenuation;
         if (rec.mat->scatter(r, rec, attenuation, scattered))
             return attenuation * ray_color(scattered, depth - 1, world);
-        return Color(0, 0, 0);
+        return Color(0.0f, 0.0f, 0.0f);
     }
 
     Vec3 unit_direction = unit_vector(r.direction());
-    auto a = 0.5 * (unit_direction.y() + 1.0);
-    return (1.0 - a) * Color(1.0, 1.0, 1.0) + a * Color(0.5, 0.7, 1.0);
+    auto a = 0.5f * (unit_direction.y() + 1.0f);
+    return (1.0f - a) * Color(1.0f, 1.0f, 1.0f) + a * Color(0.5f, 0.7f, 1.0f);
 }
 
 Ray Camera::get_ray(int x, int y) const {
@@ -80,5 +80,5 @@ Ray Camera::get_ray(int x, int y) const {
 
 // Returns the vector to a random point in the [-.5, -.5] - [+.5, +.5] unit square
 Vec3 Camera::sample_square() const {
-    return Vec3(random_double() - 0.5, random_double() - 0.5, 0);
+    return Vec3(random_float() - 0.5f, random_float() - 0.5f, 0.0f);
 }

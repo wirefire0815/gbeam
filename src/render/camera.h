@@ -8,7 +8,7 @@
 
 class Camera {
     public:
-        double aspect_ratio   = 1.0;
+        float aspect_ratio    = 1.0f;
         int image_width       = 100;
         int image_height      = 0;
         int samples_per_pixel = 10;
@@ -19,7 +19,7 @@ class Camera {
 
     private:
         // Color scale factor for a sum of pixel samples
-        double pixel_samples_scale;
+        float pixel_samples_scale;
         // Camera center
         Point3 center;
         // Location of pixel 0, 0

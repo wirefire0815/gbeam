@@ -1,5 +1,5 @@
 #include "core/ray.h"
 
-Point3 Ray::at(double t) const {
+Point3 Ray::at(float t) const {
     return orig + t * dir;
 }

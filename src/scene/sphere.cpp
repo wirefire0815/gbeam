@@ -8,7 +8,7 @@ bool Sphere::hit(const Ray& r, Interval ray_t, HitRecord& rec) const {
     auto c = oc.length_squared() - radius * radius;
     auto discriminant = h * h - a * c;
 
-    if (discriminant < 0) {
+    if (discriminant < 0.0f) {
         return false;
     }
 

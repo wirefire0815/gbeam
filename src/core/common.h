@@ -7,21 +7,21 @@
 using std::make_shared;
 using std::shared_ptr;
 
-const double infinity = std::numeric_limits<double>::infinity();
-const double pi = 3.1415926535897932385;
+const float infinity = std::numeric_limits<float>::infinity();
+const float pi = 3.1415926535897932385f;
 
-inline double degrees_to_radians(double degrees) {
-    return degrees * pi / 180.0;
+inline float degrees_to_radians(float degrees) {
+    return degrees * pi / 180.0f;
 }
 
-// Random double [0, 1[
-inline double random_double() {
-    return std::rand() / (RAND_MAX + 1.0);
+// Random float [0, 1[
+inline float random_float() {
+    return static_cast<float>(std::rand()) / (static_cast<float>(RAND_MAX) + 1.0f);
 }
 
-// Random double [min, max[
-inline double random_double(double min, double max) {
-    return min + (max - min) * random_double();
+// Random float [min, max[
+inline float random_float(float min, float max) {
+    return min + (max - min) * random_float();
 }
 
 #include "core/color.h"

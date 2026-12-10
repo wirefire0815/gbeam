@@ -4,29 +4,29 @@
 
 class Vec3 {
 public:
-    double e[3];
+    float e[3];
 
     Vec3();
-    Vec3(double e0, double e1, double e2);
+    Vec3(float e0, float e1, float e2);
 
-    double x() const;
-    double y() const;
-    double z() const;
+    float x() const;
+    float y() const;
+    float z() const;
 
     Vec3 operator-() const;
-    double operator[](int i) const;
+    float operator[](int i) const;
 
     Vec3& operator+=(const Vec3& v);
-    Vec3& operator*=(double t);
-    Vec3& operator/=(double t);
+    Vec3& operator*=(float t);
+    Vec3& operator/=(float t);
 
-    double length() const;
-    double length_squared() const;
+    float length() const;
+    float length_squared() const;
 
     bool near_zero() const;
 
     static Vec3 random();
-    static Vec3 random(double min, double max);
+    static Vec3 random(float min, float max);
 };
 
 // point3 and Point3 are aliases for vec3, useful for geometric clarity in code.
@@ -36,11 +36,11 @@ std::ostream& operator<<(std::ostream& out, const Vec3& v);
 Vec3 operator+(const Vec3& u, const Vec3& v);
 Vec3 operator-(const Vec3& u, const Vec3& v);
 Vec3 operator*(const Vec3& u, const Vec3& v);
-Vec3 operator*(double t, const Vec3& v);
-Vec3 operator*(const Vec3& v, double t);
-Vec3 operator/(const Vec3& v, double t);
+Vec3 operator*(float t, const Vec3& v);
+Vec3 operator*(const Vec3& v, float t);
+Vec3 operator/(const Vec3& v, float t);
 
-double dot(const Vec3& u, const Vec3& v);
+float dot(const Vec3& u, const Vec3& v);
 Vec3 cross(const Vec3& u, const Vec3& v);
 Vec3 unit_vector(const Vec3& v);
 

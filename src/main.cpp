@@ -19,20 +19,20 @@ int main() {
 
     HittableList world;
 
-    auto material_ground = make_shared<Lambertian>(Color(0.8, 0.8, 0.0));
-    auto material_center = make_shared<Lambertian>(Color(0.1, 0.2, 0.5));
+    auto material_ground = make_shared<Lambertian>(Color(0.8f, 0.8f, 0.0f));
+    auto material_center = make_shared<Lambertian>(Color(0.1f, 0.2f, 0.5f));
 
-    auto material_left = make_shared<Metal>(Color(0.8, 0.8, 0.8));
-    auto material_right = make_shared<Metal>(Color(0.8, 0.6, 0.2));
+    auto material_left = make_shared<Metal>(Color(0.8f, 0.8f, 0.8f));
+    auto material_right = make_shared<Metal>(Color(0.8f, 0.6f, 0.2f));
 
-    world.add(make_shared<Sphere>(Point3(0.0, -100.5, -1.0), 100.0, material_ground));
-    world.add(make_shared<Sphere>(Point3(0.0, 0.0, -1.2), 0.5, material_center));
-    world.add(make_shared<Sphere>(Point3(-1.0, 0.0, -1.0), 0.5, material_left));
-    world.add(make_shared<Sphere>(Point3(1.0, 0.0, -1.0), 0.5, material_right));
+    world.add(make_shared<Sphere>(Point3(0.0f, -100.5f, -1.0f), 100.0f, material_ground));
+    world.add(make_shared<Sphere>(Point3(0.0f, 0.0f, -1.2f), 0.5f, material_center));
+    world.add(make_shared<Sphere>(Point3(-1.0f, 0.0f, -1.0f), 0.5f, material_left));
+    world.add(make_shared<Sphere>(Point3(1.0f, 0.0f, -1.0f), 0.5f, material_right));
 
     Camera cam;
 
-    cam.aspect_ratio = 16.0 / 9.0;
+    cam.aspect_ratio = 16.0f / 9.0f;
     cam.image_width = 960;
     cam.samples_per_pixel = 100;
     cam.max_depth = 16;

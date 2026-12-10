@@ -11,7 +11,7 @@ class HitRecord {
 public:
     Point3 p;
     Vec3 normal;
-    double t;
+    float t;
     bool front_face;
     std::shared_ptr<Material> mat;
 

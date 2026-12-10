@@ -15,7 +15,7 @@ public:
         return dir;
     }
 
-    Point3 at(double t) const;
+    Point3 at(float t) const;
 
 private:
     Point3 orig;
