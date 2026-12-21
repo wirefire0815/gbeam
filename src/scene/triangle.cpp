@@ -8,7 +8,6 @@
 constexpr float epsilon = 1e-6f;
 
 bool Triangle::hit(const Ray& r, Interval ray_t, HitRecord& rec) const {
-
     Vec3 edge1 = v1 - v0;
     Vec3 edge2 = v2 - v0;
 

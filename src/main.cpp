@@ -20,14 +20,17 @@ int main() {
 
     Scene scene;
 
+    uint32_t ground_mat = scene.add_material(make_shared<Lambertian>(Color(0.75f, 0.75f, 0.75f)));
     uint32_t teapot_mat = scene.add_material(make_shared<Lambertian>(Color(0.8f, 0.3f, 0.2f)));
+
+    scene.add_quad(Point3(-10.0f, -0.2f, -12.0f), Vec3(20.0f, 0.0f, 0.0f), Vec3(0.0f, 0.0f, 20.0f), ground_mat);
     load_obj("assets/utah_teapot.obj", scene, teapot_mat, Vec3(0.0f, -0.2f, -1.5f), 0.25f);
 
     Camera cam;
 
     cam.aspect_ratio = 16.0f / 9.0f;
-    cam.image_width = 320;
-    cam.samples_per_pixel = 2;
+    cam.image_width = 480;
+    cam.samples_per_pixel = 3;
     cam.max_depth = 4;
     cam.initialize();
 
