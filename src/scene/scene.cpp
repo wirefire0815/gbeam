@@ -16,7 +16,16 @@ void Scene::add_quad(const Point3& q, const Vec3& u, const Vec3& v, uint32_t mat
     triangles.push_back({q, q + u + v, q + v, mat_id});
 }
 
+void Scene::build_bvh() {
+    bvh.build(triangles);
+    use_bvh = true;
+}
+
 bool Scene::hit(const Ray& r, Interval ray_t, HitRecord& rec) const {
+    if (use_bvh) {
+        return bvh.hit(r, ray_t, rec, triangles);
+    }
+
     HitRecord temp_rec;
     bool hit_anything = false;
     auto closest_so_far = ray_t.max;
