@@ -181,29 +181,72 @@ bool BVH::hit(const Ray& r, Interval ray_t, HitRecord& rec, const std::vector<Tr
     if (nodes.empty()) {
         return false;
     }
-    return hit_node(0, r, ray_t, rec, triangles);
-}
 
-bool BVH::hit_node(uint32_t node_idx, const Ray& r, Interval& ray_t, HitRecord& rec, const std::vector<Triangle>& triangles) const {
-    const BVHNode& node = nodes[node_idx];
-    if (!node.bounds.hit(r, ray_t)) {
+    const Vec3 inv_dir(1.0f / r.direction().x(), 1.0f / r.direction().y(), 1.0f / r.direction().z());
+    if (nodes[0].bounds.hit_dist(r, inv_dir, ray_t) == infinity) {
         return false;
     }
 
-    if (node.is_leaf()) {
-        HitRecord temp_rec;
-        bool hit_anything = false;
-        for (uint32_t i = 0; i < node.tri_count; ++i) {
-            if (triangles[node.left_first + i].hit(r, ray_t, temp_rec)) {
-                hit_anything = true;
-                ray_t.max = temp_rec.t;
-                rec = temp_rec;
+    struct StackEntry {
+        uint32_t idx;
+        float dist;
+    };
+
+    StackEntry stack[64];
+    int stack_ptr = 0;
+    uint32_t node_idx = 0;
+    bool hit_anything = false;
+    HitRecord temp_rec;
+
+    auto pop_next = [&]() -> bool {
+        while (stack_ptr > 0) {
+            const StackEntry entry = stack[--stack_ptr];
+            if (entry.dist <= ray_t.max) {
+                node_idx = entry.idx;
+                return true;
             }
         }
-        return hit_anything;
+        return false;
+    };
+
+    while (true) {
+        const BVHNode& node = nodes[node_idx];
+
+        if (node.is_leaf()) {
+            for (uint32_t i = 0; i < node.tri_count; ++i) {
+                if (triangles[node.left_first + i].hit(r, ray_t, temp_rec)) {
+                    hit_anything = true;
+                    ray_t.max = temp_rec.t;
+                    rec = temp_rec;
+                }
+            }
+            if (!pop_next()) {
+                break;
+            }
+            continue;
+        }
+
+        uint32_t near_idx = node.left_first;
+        uint32_t far_idx = node.left_first + 1;
+        float dist_near = nodes[near_idx].bounds.hit_dist(r, inv_dir, ray_t);
+        float dist_far = nodes[far_idx].bounds.hit_dist(r, inv_dir, ray_t);
+
+        if (dist_near > dist_far) {
+            std::swap(dist_near, dist_far);
+            std::swap(near_idx, far_idx);
+        }
+
+        if (dist_near == infinity) {
+            if (!pop_next()) {
+                break;
+            }
+        } else {
+            node_idx = near_idx;
+            if (dist_far < infinity && stack_ptr < 64) {
+                stack[stack_ptr++] = {far_idx, dist_far};
+            }
+        }
     }
 
-    bool hit_left = hit_node(node.left_first, r, ray_t, rec, triangles);
-    bool hit_right = hit_node(node.left_first + 1, r, ray_t, rec, triangles);
-    return hit_left || hit_right;
+    return hit_anything;
 }

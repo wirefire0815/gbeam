@@ -36,5 +36,4 @@ private:
     void update_node_bounds(uint32_t node_idx, const std::vector<Triangle>& triangles);
     float find_best_split_plane(uint32_t node_idx, const std::vector<Triangle>& triangles, const std::vector<Point3>& centroids, int& best_axis, float& best_pos) const;
     void subdivide(uint32_t node_idx, std::vector<Triangle>& triangles, std::vector<Point3>& centroids);
-    bool hit_node(uint32_t node_idx, const Ray& r, Interval& ray_t, HitRecord& rec, const std::vector<Triangle>& triangles) const;
 };

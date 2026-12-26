@@ -13,4 +13,5 @@ struct AABB {
     void grow(const AABB& other);
     float surface_area() const;
     bool hit(const Ray& r, Interval ray_t) const;
+    float hit_dist(const Ray& r, const Vec3& inv_dir, Interval ray_t) const;
 };

@@ -23,12 +23,16 @@ float AABB::surface_area() const {
 }
 
 bool AABB::hit(const Ray& r, Interval ray_t) const {
-    for (int a = 0; a < 3; ++a) {
-        float inv_d = 1.0f / r.direction()[a];
-        float t0 = (bmin[a] - r.origin()[a]) * inv_d;
-        float t1 = (bmax[a] - r.origin()[a]) * inv_d;
+    const Vec3 inv_dir(1.0f / r.direction().x(), 1.0f / r.direction().y(), 1.0f / r.direction().z());
+    return hit_dist(r, inv_dir, ray_t) < infinity;
+}
 
-        if (inv_d < 0.0f) {
+float AABB::hit_dist(const Ray& r, const Vec3& inv_dir, Interval ray_t) const {
+    for (int a = 0; a < 3; ++a) {
+        float t0 = (bmin[a] - r.origin()[a]) * inv_dir[a];
+        float t1 = (bmax[a] - r.origin()[a]) * inv_dir[a];
+
+        if (inv_dir[a] < 0.0f) {
             std::swap(t0, t1);
         }
 
@@ -36,9 +40,9 @@ bool AABB::hit(const Ray& r, Interval ray_t) const {
         ray_t.max = t1 < ray_t.max ? t1 : ray_t.max;
 
         if (ray_t.max < ray_t.min) {
-            return false;
+            return infinity;
         }
     }
 
-    return true;
+    return ray_t.min;
 }
